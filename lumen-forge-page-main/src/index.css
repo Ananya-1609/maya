@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Neon Dark Theme (Default) */
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 30% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 230 35% 7%;
+
+    --secondary: 300 100% 50%;
+    --secondary-foreground: 210 40% 98%;
+
+    --accent: 140 100% 50%;
+    --accent-foreground: 230 35% 7%;
+
+    --muted: 230 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 18%;
+    --input: 230 30% 18%;
+    --ring: 185 100% 50%;
+
+    --radius: 1rem;
+
+    /* Glass effect variables */
+    --glass-bg: 230 30% 10% / 0.7;
+    --glass-border: 185 100% 50% / 0.2;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%), hsl(300 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(230 35% 7%), hsl(230 40% 12%));
+    --gradient-accent: linear-gradient(90deg, hsl(185 100% 50%), hsl(140 100% 50%));
+    
+    /* Shadows & Glows */
+    --glow-primary: 0 0 20px hsl(185 100% 50% / 0.5);
+    --glow-secondary: 0 0 20px hsl(300 100% 50% / 0.5);
+    --glow-accent: 0 0 20px hsl(140 100% 50% / 0.5);
+    --shadow-glass: 0 8px 32px hsl(230 35% 7% / 0.4);
+  }
+
+  .theme-minimal {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 47% 11%;
+    --glass-bg: 0 0% 100% / 0.8;
+    --glass-border: 222 47% 11% / 0.1;
+  }
+
+  .theme-professional {
+    --background: 220 26% 14%;
+    --foreground: 210 40% 98%;
+    --card: 220 26% 18%;
+    --card-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 26% 14%;
+    --secondary: 220 20% 25%;
+    --secondary-foreground: 210 40% 98%;
+    --accent: 212 100% 48%;
+    --accent-foreground: 210 40% 98%;
+    --muted: 220 20% 25%;
+    --muted-foreground: 215 20% 65%;
+    --border: 220 20% 25%;
+    --input: 220 20% 25%;
+    --ring: 217 91% 60%;
+    --glass-bg: 220 26% 18% / 0.7;
+    --glass-border: 217 91% 60% / 0.2;
+  }
+
+  .theme-creative {
+    --background: 265 100% 6%;
+    --foreground: 210 40% 98%;
+    --card: 265 80% 10%;
+    --card-foreground: 210 40% 98%;
+    --primary: 280 100% 65%;
+    --primary-foreground: 265 100% 6%;
+    --secondary: 340 100% 65%;
+    --secondary-foreground: 265 100% 6%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 265 100% 6%;
+    --muted: 265 60% 15%;
+    --muted-foreground: 215 20% 65%;
+    --border: 265 60% 20%;
+    --input: 265 60% 20%;
+    --ring: 280 100% 65%;
+    --glass-bg: 265 80% 10% / 0.7;
+    --glass-border: 280 100% 65% / 0.2;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-card/70 border border-primary/20;
+  }
+
+  .glow-text {
+    text-shadow: var(--glow-primary);
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px hsl(var(--primary)));
+  }
+  to {
+    filter: drop-shadow(0 0 20px hsl(var(--primary)));
+  }
+}
